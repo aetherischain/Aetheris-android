@@ -4,6 +4,14 @@ All notable changes to **AetherisWallet** will be documented in this file.
 
 ---
 
+## [1.0.1-BETA6] - 2026-12-25
+### Added & Fixed
+- **Crash & Memory Leak Fixes:** Eliminated the JNI `NewGlobalRef` transaction-array leak in `wallet.c`, fixed `txDeleted` JNI arguments, added `PushLocalFrame`/`PopLocalFrame` and exception checks to native callbacks in `wallet.c` and `PeerManager.c`, slowed excessive 100ms sync UI/API polling (`SyncManager`, `BRApiManager`, `HistoryFragment`), shared one `OkHttpClient`, bounded `BRExecutor` pools, implemented `Serializable` on `TxMetaData`, and hardened transaction/lifecycle edge cases.
+- **Translations & Language Switching:** Fixed `LocaleHelper` runtime resource switching across all activities, added full Romanian (`ro`) localization, completed Polish (`pl`) translations, and localized previously hardcoded Home, Staking, Terminal, Menu, and Settings strings across all 17 supported languages.
+- **GitHub Releases In-App Auto-Updater:** Added `GitHubUpdateManager` with automatic startup checks and manual checks in Settings/About against `aetherischain/Aetheris-android` GitHub Releases (`versionCode 20261225`, disabled on `-PplayStore=true` builds and Play Store installs).
+
+---
+
 ## [1.0.1-BETA5] - 2026-12-20
 ### Added & Fixed
 - **Aetheris PoS Staking:** Replaced broken P2CS staking with backend-managed node PoS staking (`https://aetherischain.go.ro/staking-api/`), `240 AETH` minimum stake, `1%` pool fee, dedicated deposit address, live reward/pending status, and cryptographic `verifymessage` withdrawals.

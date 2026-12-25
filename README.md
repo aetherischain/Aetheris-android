@@ -17,20 +17,19 @@ AetherisWallet is a self-custody Aetheris (`AETH`) wallet. Your keys. Your coins
 
 ### Download & Releases
 
-- **Latest Release:** **v1.0.1 (BETA 5)**
-  - Sideload / Test APK (Debug-signed): [`AetherisWallet_v1.0.1_BETA5.apk`](./AetherisWallet_v1.0.1_BETA5.apk) or [`AetherisWallet_Latest.apk`](./AetherisWallet_Latest.apk)
-  - Google Play App Bundle (Unsigned Release): [`AetherisWallet_v1.0.1_BETA5_release_unsigned.aab`](./AetherisWallet_v1.0.1_BETA5_release_unsigned.aab)
-  - Play / Production APK (Unsigned Release): [`AetherisWallet_v1.0.1_BETA5_release_unsigned.apk`](./AetherisWallet_v1.0.1_BETA5_release_unsigned.apk)
+- **Latest Release:** **v1.0.1 (BETA 6)**
+  - Sideload / Test APK (Debug-signed): [`AetherisWallet_v1.0.1_BETA6.apk`](./AetherisWallet_v1.0.1_BETA6.apk) or [`AetherisWallet_Latest.apk`](./AetherisWallet_Latest.apk)
+  - Google Play App Bundle (Unsigned Release, Play Store compliant): [`AetherisWallet_v1.0.1_BETA6_playstore.aab`](./AetherisWallet_v1.0.1_BETA6_playstore.aab)
+  - Play / Production APK (Unsigned Release): [`AetherisWallet_v1.0.1_BETA6_release_unsigned.apk`](./AetherisWallet_v1.0.1_BETA6_release_unsigned.apk)
 - All releases can also be found in the [Releases](../../releases) section.
 
 ---
 
-## Latest Updates (BETA 5)
+## Latest Updates (BETA 6)
 
-- **Native Aetheris PoS Staking:** Fixed staking with real PoS backend (`https://aetherischain.go.ro/staking-api/`), `240 AETH` minimum stake, `1%` pool fee, dedicated deposit address, live APY/reward tracking, and signed `verifymessage` unstake withdrawals.
-- **Redesigned Home Screen:** Cosmic dark UI with live total/spendable/staking balance, QuTrade price ticker, quick asset cards, action buttons, and glassmorphic transaction rows with expand/search (`Vezi tot`).
-- **Block Explorer & Peers:** Updated explorer TX links to `https://aetherischain.go.ro/tx/`, replaced legacy `*.go.ro` seed domains with `aetherischain.go.ro`, added hostname support for manual nodes, and enhanced the `Terminal` peers list with port display & peer cache refresh.
-- **Play Store Readiness:** Removed legacy third-party wallet branding/assets across all 15 languages, removed unused location/storage/ad-id permissions & AppsFlyer SDK, enforced HTTPS (`usesCleartextTraffic="false"`), locked down internal activity `exported="false"` flags, and passed `lintVital` with 0 errors (`versionCode 20261220`).
+- **Stability & Crash Fixes:** Fixed a critical JNI `NewGlobalRef` memory leak in `getTransactions()`, fixed `txDeleted` JNI signature handling, guarded native pthread callbacks (`PushLocalFrame`/`ExceptionCheck`), throttled sync/API polling (`SyncManager`, `BRApiManager`, `HistoryFragment`), shared a single `OkHttpClient`, bounded `BRExecutor` thread pools, made `TxMetaData` `Serializable`, and added null/bounds/lifecycle guards across activities and adapters.
+- **Full Localization & Language Switching:** Fixed runtime locale switching (`LocaleHelper`) across all 17 supported languages, added full **Romanian (`ro`)** support, completed **Polish (`pl`)** translations, and moved hardcoded Home, Staking, Menu, Settings, and Terminal texts into localized XML resources.
+- **GitHub Releases Auto-Updater:** Added `GitHubUpdateManager` to check `aetherischain/Aetheris-android` Releases at startup and from Settings / About, download the signed APK, and launch the Android installer via `FileProvider` (automatically disabled via `-PplayStore=true` and for Play Store installs, `versionCode 20261225`).
 
 ---
 

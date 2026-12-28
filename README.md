@@ -17,15 +17,19 @@ AetherisWallet is a self-custody Aetheris (`AETH`) wallet. Your keys. Your coins
 
 ### Download & Releases
 
-- **Latest Release:** **v1.0.1 (BETA 6)**
-  - Sideload / Test APK (Debug-signed): [`AetherisWallet_v1.0.1_BETA6.apk`](./AetherisWallet_v1.0.1_BETA6.apk) or [`AetherisWallet_Latest.apk`](./AetherisWallet_Latest.apk)
-  - Google Play App Bundle (Unsigned Release, Play Store compliant): [`AetherisWallet_v1.0.1_BETA6_playstore.aab`](./AetherisWallet_v1.0.1_BETA6_playstore.aab)
-  - Play / Production APK (Unsigned Release): [`AetherisWallet_v1.0.1_BETA6_release_unsigned.apk`](./AetherisWallet_v1.0.1_BETA6_release_unsigned.apk)
+- **Latest Release:** **v1.0.1 (BETA 7)**
+  - Sideload / Test APK (Debug-signed): [`AetherisWallet_v1.0.1_BETA7.apk`](./AetherisWallet_v1.0.1_BETA7.apk) or [`AetherisWallet_Latest.apk`](./AetherisWallet_Latest.apk)
+  - Google Play App Bundle (BETA 6 Unsigned Release): [`AetherisWallet_v1.0.1_BETA6_playstore.aab`](./AetherisWallet_v1.0.1_BETA6_playstore.aab)
+  - Play / Production APK (BETA 6 Unsigned Release): [`AetherisWallet_v1.0.1_BETA6_release_unsigned.apk`](./AetherisWallet_v1.0.1_BETA6_release_unsigned.apk)
 - All releases can also be found in the [Releases](../../releases) section.
 
 ---
 
-## Latest Updates (BETA 6)
+## Latest Updates (BETA 7)
+
+- **Staking Deposit & Unstake Fixes:** Fixed `BRWalletManager.publishCallback()` unexpectedly closing the app after Stake deposit confirmations, fixed `CalledFromWrongThreadException` in `FragmentStake` after PIN entry, fixed `FragmentPin` dismissal via `SupportFragmentManager`, and added `onSaveInstanceState` / lifecycle guards in `AuthManager`, `LoginActivity`, and `BRDialog`.
+- **Startup & Cosmic Login UI:** Eliminated the brief Create/Recover wallet flash on startup for existing wallets and redesigned the PIN/Biometric lockscreen with the Aetheris logo and dark cosmic styling matching the wallet interior (removing the static `1 AETH = 0.00 USD` row).
+- **Automatic Crash & Error Reporting:** Added `ErrorReporter` to securely report uncaught crashes and non-fatal staking/auth failures (without PINs, passwords, or recovery phrases) to the Aetheris backend (`versionCode 20261228`).
 
 - **Stability & Crash Fixes:** Fixed a critical JNI `NewGlobalRef` memory leak in `getTransactions()`, fixed `txDeleted` JNI signature handling, guarded native pthread callbacks (`PushLocalFrame`/`ExceptionCheck`), throttled sync/API polling (`SyncManager`, `BRApiManager`, `HistoryFragment`), shared a single `OkHttpClient`, bounded `BRExecutor` thread pools, made `TxMetaData` `Serializable`, and added null/bounds/lifecycle guards across activities and adapters.
 - **Full Localization & Language Switching:** Fixed runtime locale switching (`LocaleHelper`) across all 17 supported languages, added full **Romanian (`ro`)** support, completed **Polish (`pl`)** translations, and moved hardcoded Home, Staking, Menu, Settings, and Terminal texts into localized XML resources.

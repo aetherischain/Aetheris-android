@@ -4,6 +4,16 @@ All notable changes to **AetherisWallet** will be documented in this file.
 
 ---
 
+## [1.0.1-BETA7] - 2026-12-28
+### Fixed & Added
+- **Staking Deposit & Send Exit Fix:** Fixed `BRWalletManager.publishCallback()` calling `Activity.onBackPressed()` after the `"Sent!"` confirmation overlay (`FragmentSignal`) dismissed itself; when initiating Stake deposits directly from `FragmentStake` (empty backstack), this previously called `finish()` on `BreadActivity` and closed the wallet. Now it only pops open overlay fragments cleanly when `getBackStackEntryCount() > 0`, and guards `BRAnimator.showBreadSignal` / `FragmentSignal` against saved-state commits.
+- **Staking Unstake Crash Fix:** Fixed `CalledFromWrongThreadException` in `FragmentStake` after entering PIN (`FragmentPin.handleSuccess()` executes `BRAuthCompletion` off the main thread); all auth callbacks and UI state helpers (`setBusy`, `setLoading`, `showHint`, `clearHint`) now safely dispatch to the main Looper and check fragment lifecycle state, and `onPause()` no longer drops active action callbacks when OS Keyguard prompts for credentials.
+- **PIN & Auth Lifecycle Fixes:** Fixed `AuthManager.checkAuth()` incrementing `failCount` even on a matching PIN before `authSuccess()` ran (which previously left failed attempts counted whenever `BETA6` crashed mid-auth, escalating `Wallet Disabled` lockouts to 5+ minutes), called `authSuccess()` before `completion.onComplete()` in `FragmentPin`, guarded `DisabledActivity` countdown timer bounds, fixed `FragmentPin` to pop itself cleanly from `FragmentActivity.getSupportFragmentManager()` instead of the deprecated platform `FragmentManager`, added cancellation callbacks on dismiss/outside tap, guarded `AuthManager.authPrompt` and `BRDialog` against committing after `onSaveInstanceState`, and cancelled delayed biometric auto-prompts in `LoginActivity.onPause()`.
+- **Automatic Crash & Error Reporting (`ErrorReporter`):** Added secret-free uncaught crash persistence (`pending_crash_reports/`) + automatic upload and retry on startup, plus non-fatal staking/auth error reporting to `https://aetherischain.go.ro/staking-api/client-error`.
+- **Startup Intro Flash & Modern Cosmic Login Screen:** Eliminated the brief flash of the "New / Recover Wallet" (`IntroActivity`) screen on app launch when a wallet already exists, applied dark cosmic window theme (`CosmicLaunchTheme`), removed the outdated `1 AETH = 0.00 USD` block from `LoginActivity`, and redesigned the login screen with the circular Aetheris logo and cosmic dark card/keypad styling matching the wallet interior.
+
+---
+
 ## [1.0.1-BETA6] - 2026-12-25
 ### Added & Fixed
 - **Crash & Memory Leak Fixes:** Eliminated the JNI `NewGlobalRef` transaction-array leak in `wallet.c`, fixed `txDeleted` JNI arguments, added `PushLocalFrame`/`PopLocalFrame` and exception checks to native callbacks in `wallet.c` and `PeerManager.c`, slowed excessive 100ms sync UI/API polling (`SyncManager`, `BRApiManager`, `HistoryFragment`), shared one `OkHttpClient`, bounded `BRExecutor` pools, implemented `Serializable` on `TxMetaData`, and hardened transaction/lifecycle edge cases.

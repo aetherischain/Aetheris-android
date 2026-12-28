@@ -1,61 +1,39 @@
 # How to send Aetheris from AetherisWallet
 
-Sending Aetheris from AetherisWallet takes under a minute once you understand the basic flow. This guide covers standard sends and MWEB confidential sends.
+Sending Aetheris (`AETH`) from AetherisWallet takes only a few seconds. Follow these steps for standard on-chain transfers:
 
 ---
 
 ## 1. Open the Send screen
-On the main wallet dashboard, tap the **Send** button.
+On the main wallet dashboard, tap the **Send** button (or use the bottom navigation bar).
 
 ## 2. Enter the recipient address
-You have three ways to provide an address:
-- **Scan QR code:** Tap the QR icon to open your camera.
-- **Paste:** Tap the paste button if you have an address on your clipboard.
-- **Manual entry:** Type or paste the address directly into the field.
-
-> 💡 **Tip:** AetherisWallet automatically detects if the address is a standard Aetheris address (starts with `A`, `E`, or `aeth1`) or an MWEB address (starts with `aethmweb`).
+You can provide a standard Aetheris address (starting with `A`) in three ways:
+- **Scan QR code:** Tap the QR icon to scan with your camera.
+- **Paste:** Paste an address copied to your clipboard.
+- **Manual entry:** Type or paste the address directly into the recipient field.
 
 ## 3. Enter the amount
-Type the amount in AETH. AetherisWallet shows:
-- The equivalent in your local fiat currency (USD, EUR, etc.)
-- Your total available balance.
+Type the amount in `AETH`. AetherisWallet displays the live **QuTrade `AETH/USDT`** equivalent alongside your spendable balance.
 
-## 4. Review details
-AetherisWallet shows a confirmation screen with:
-- **Recipient address**
-- **Amount**
-- **Estimated network fee**
-- **Expected confirmation time**
+## 4. Review details & confirm
+Check the recipient address, amount, and network fee, then tap **Send** and authenticate with your PIN or biometrics.
 
-## 5. Send and confirm
-Tap **Confirm and Send**. You will be asked for your device PIN, biometric (FaceID/TouchID), or wallet password.
-
-AetherisWallet signs the transaction locally and broadcasts it to the Aetheris network.
-
----
-
-## Sending with MWEB (Confidential)
-
-To send a confidential transaction, the recipient must provide an **MWEB address** (starting with `aethmweb`).
-
-1. Make sure you have a MWEB balance (peg-in first if you don't — see [What is MWEB?](./what-is-mweb.md)).
-2. Paste the `aethmweb` address.
-3. AetherisWallet will automatically use MWEB for the send.
-4. Your amount and change will be hidden from the public blockchain.
+AetherisWallet signs the transaction locally on your device and broadcasts it to the Aetheris network.
 
 ---
 
 ## Troubleshooting
 
 ### Why is my transaction "Pending"?
-Aetheris blocks occur every 2.5 minutes on average. Your transaction needs at least 1 confirmation to be considered "sent" and usually 6 for "completed."
+Aetheris targets a **5-minute** block time on average. Your transaction typically shows 1 confirmation within a block and completes standard confirmation checks shortly after (`10` confirmations for mining/staking maturity). You can inspect every transaction directly on the [Aetheris Block Explorer](https://aetherischain.go.ro).
 
-### Fees are too high?
-AetherisWallet estimates fees automatically based on current network conditions. Typical Aetheris network fees are very low (often <$0.01).
+### Fees
+Standard Aetheris network fees are minimal (typically under `$0.01`).
 
 ---
 
-## Read more
-- **How to receive:** Use the Receive tab in the app.
-- **What is MWEB?** [what-is-mweb.md](./what-is-mweb.md)
+## Read More
+- **How to Back Up:** [how-to-backup.md](./how-to-backup.md)
+- **FAQ:** [faq.md](./faq.md)
 - **Back to README:** [README.md](./README.md)

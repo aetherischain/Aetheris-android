@@ -1,27 +1,34 @@
 # What is Aetheris (AETH)?
 
-Aetheris is a decentralized peer-to-peer cryptocurrency, often referred to as the "silver to Bitcoin's gold." Launched in 2011, it is one of the oldest and most reliable blockchains in existence.
+Aetheris (`AETH`) is a decentralized, open-source peer-to-peer blockchain launched in **December 2025** (`genesis block: Dec 17, 2025`), combining **Scrypt Proof-of-Work (PoW)** mining with **Proof-of-Stake (PoS)** block validation.
 
 ---
 
 ## Key Characteristics
 
-- **Speed:** Aetheris has a 2.5-minute block time, which is 4x faster than Bitcoin's 10 minutes.
-- **Low Fees:** Sending Aetheris typically costs less than a penny, making it ideal for daily payments.
-- **Scarcity:** There will only ever be 84 million AETH (4x the supply of Bitcoin).
-- **Security:** Aetheris uses the Scrypt hashing algorithm and has a 100% uptime record since launch.
+- **Hybrid Consensus (Scrypt PoW + PoS):** Uses Scrypt Proof-of-Work alongside Proof-of-Stake (`10`-block maturity/stake confirmations) for network security and decentralized coin distribution.
+- **Fast Block Target:** **5-minute** target block spacing (`300s`, difficulty retarget every `10 minutes`) — 2x faster than Bitcoin's 10-minute blocks.
+- **Emission & Rewards:**
+  - **PoW Block Reward:** `120 AETH` per block (PoW phase active up to block `7,000,000`)
+  - **PoS Block Reward:** `40 AETH` per block
+  - **Circulating Supply:** Dynamically tracks mined and staked blocks live on the [Aetheris Block Explorer](https://aetherischain.go.ro)
+- **Low Fees:** Standard on-chain Aetheris transactions typically cost fractions of a cent.
+- **Native PoS Staking in Mobile Wallet:** **AetherisWallet (Android)** lets holders stake directly with non-custodial key ownership (`240 AETH` minimum, `1%` pool fee, `10` confirmations).
 
 ---
 
-## How to use Aetheris
+## How to Use Aetheris
 
-1.  **Get a wallet** — Download **AetherisWallet** for your platform.
-2.  **Get AETH** — Buy Aetheris from an exchange or receive it from a friend.
-3.  **Spend or HODL** — Use AETH for payments or keep it as a long-term store of value.
+1. **Get a Wallet** — Download **AetherisWallet** for Android ([Releases](https://github.com/aetherischain/Aetheris-android/releases)) or run **Aetheris Core (`v13.3.0`)** on Windows or Linux ([GitHub](https://github.com/aetherischain)).
+2. **Acquire AETH** — Trade `AETH/USDT` on [QuTrade](https://qutrade.io/en/?market=aeth_usdt), mine on the [Official Stratum Pool](https://aetherischain.go.ro:8080), or receive AETH from another user.
+3. **Hold, Transact, or Stake** — Send fast low-fee payments (`A...` addresses) or compound coins via PoS staking.
 
 ---
 
-## Read more
+## Official Links & Read More
+
+- **Website:** https://aetherischain.com
+- **Block Explorer:** https://aetherischain.go.ro
+- **Official Mining Pool:** https://aetherischain.go.ro:8080
 - **Aetheris vs Bitcoin:** [aetheris-vs-bitcoin.md](./aetheris-vs-bitcoin.md)
-- **What is MWEB?** [what-is-mweb.md](./what-is-mweb.md)
 - **Back to README:** [README.md](./README.md)

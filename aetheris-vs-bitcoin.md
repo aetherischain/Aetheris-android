@@ -1,6 +1,6 @@
 # Aetheris vs. Bitcoin
 
-Aetheris (AETH) and Bitcoin (BTC) are often compared as "silver and gold." While they share much of the same code, they serve slightly different roles in the crypto ecosystem.
+Aetheris (`AETH`) and Bitcoin (`BTC`) share Bitcoin-derived UTXO architecture, while Aetheris introduces Scrypt Proof-of-Work combined with Proof-of-Stake and faster block confirmations.
 
 ---
 
@@ -8,31 +8,30 @@ Aetheris (AETH) and Bitcoin (BTC) are often compared as "silver and gold." While
 
 | Feature | Bitcoin (BTC) | Aetheris (AETH) |
 | :--- | :--- | :--- |
-| **Launched** | 2009 | 2011 |
-| **Max Supply** | 21 Million | 84 Million |
-| **Block Time** | 10 Minutes | 2.5 Minutes |
-| **Algorithm** | SHA-256 | Scrypt |
-| **Transaction Fees** | Variable (often higher) | Very Low (typically <$0.01) |
-| **Privacy** | Public only | Optional Privacy (MWEB) |
+| **Launched** | January 2009 | December 2025 |
+| **Consensus** | SHA-256 PoW | Hybrid Scrypt PoW + PoS |
+| **Block Time** | 10 Minutes | 5 Minutes |
+| **Block Rewards** | Halving PoW schedule | `120 AETH` PoW (to block 7,000,000) / `40 AETH` PoS |
+| **Transaction Fees** | Variable | Very Low (typically < $0.01) |
+| **Wallet Model** | UTXO / Non-custodial | UTXO / Non-custodial (`A...` addresses) |
 
 ---
 
 ## Why Aetheris?
 
-Aetheris is often used for:
-- **Fast payments:** Transactions confirm 4x faster than Bitcoin.
-- **Micro-transactions:** Because fees are so low, it is practical to send even small amounts.
-- **Testing ground:** Technologies like SegWit and Lightning Network were often adopted on Aetheris before Bitcoin.
+- **Faster confirmations:** 5-minute target block spacing confirms transactions twice as fast as Bitcoin's 10-minute blocks.
+- **Two ways to earn:** Scrypt miners secure PoW blocks (`120 AETH`), while AETH holders can stake coins (`40 AETH` PoS blocks) directly or via **AetherisWallet**.
+- **Low-cost transfers:** Practical for micro-transactions, pool payouts, and everyday transfers.
 
 ---
 
 ## Why AetherisWallet?
 
-AetherisWallet provides the best experience for Aetheris users by supporting both standard transactions and the new MWEB privacy features on every major platform.
+**AetherisWallet** provides a clean, non-custodial Android SPV experience with live **QuTrade `AETH/USDT`** market pricing, integrated node-managed **PoS Staking** (`240 AETH` minimum, `1%` pool fee), and direct block explorer links (`https://aetherischain.go.ro/tx/`).
 
 ---
 
-## Read more
+## Read More
 - **What is Aetheris?** [what-is-aetheris.md](./what-is-aetheris.md)
-- **What is MWEB?** [what-is-mweb.md](./what-is-mweb.md)
+- **FAQ:** [faq.md](./faq.md)
 - **Back to README:** [README.md](./README.md)

@@ -1,47 +1,39 @@
 # AetherisWallet Security
 
-AetherisWallet is designed around the principle that **you and only you** control your funds. This means we never have access to your keys, your balance, or your personal information.
+AetherisWallet is built around the principle that **you and only you** control your keys and coins. We never have access to your recovery phrase, private keys, or wallet PIN.
 
 ---
 
 ## Security Model
 
 ### 1. Non-Custodial (Self-Custody)
-AetherisWallet is a "non-custodial" wallet. Unlike an exchange (where they hold your keys), AetherisWallet generates your keys on your device and keeps them there. 
-- **Benefit:** You cannot be censored or lose funds if a company goes bankrupt.
-- **Responsibility:** You are responsible for backing up your 12-word phrase.
+AetherisWallet generates and stores your BIP-39 keys strictly on your Android device.
+- **Benefit:** You maintain direct control of your `AETH` without relying on a custodial exchange.
+- **Responsibility:** Back up your 12-word recovery phrase offline.
 
-### 2. Local Encryption
-Private keys are **never transmitted** over the network. All transaction signing happens locally on your device. Keys are encrypted using your device's secure hardware (Secure Enclave, Keystore, etc.).
+### 2. Local Encryption & On-Device Signing
+Private keys **never leave your device**. Standard transfers and PoS unstake authorization signatures (`verifymessage`) are signed locally using keys protected by **Android Keystore**, PIN, and biometrics.
 
-### 3. SPV Architecture
-AetherisWallet is a light client. It verifies transactions cryptographically without needing to download the entire blockchain or trust a central server for your balance.
+### 3. SPV Verification
+AetherisWallet acts as a lightweight SPV client communicating directly with Aetheris network nodes (`aetherischain.go.ro`) to verify blocks and transactions cryptographically.
 
----
-
-## Privacy Features
-
-### MWEB (MimbleWimble)
-Optional confidential transactions that hide amounts and addresses. AetherisWallet supports MWEB on all platforms.
-
-### Tor Routing
-AetherisWallet can route its network connections through Tor, hiding your IP address from the nodes it communicates with.
+### 4. Privacy-Safe Error Telemetry
+Crash and critical error reports in `BETA 7+` (`ErrorReporter`) strip sensitive data — **zero PINs, passwords, keys, or 12-word seed phrases** ever leave your device.
 
 ---
 
 ## Open Source
-AetherisWallet's source code is available on GitHub under the MIT License. This means:
-- The code can be audited by anyone.
-- There are no "backdoors."
-- The project is community-driven.
+Both the release binaries and the complete Android + native C SPV source code are open source under the MIT License:
+- Releases & APKs: https://github.com/aetherischain/Aetheris-android
+- Full Source Code: https://github.com/aetherischain/AetherisWallet-android-source
 
 ---
 
 ## Reporting a Vulnerability
-If you found a security issue in AetherisWallet, please report it via the GitHub Issues section of this repository.
+If you discover a security issue in AetherisWallet or Aetheris Core, please open an issue in this repository or contact the team via Discord (`https://discord.gg/PykGYppcDy`).
 
 ---
 
-## Read more
+## Read More
 - **Backup Guide:** [how-to-backup.md](./how-to-backup.md)
 - **Back to README:** [README.md](./README.md)

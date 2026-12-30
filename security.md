@@ -22,10 +22,17 @@ Crash and critical error reports in `BETA 7+` (`ErrorReporter`) strip sensitive 
 
 ---
 
-## Open Source
+## Open Source & Binary Verification
 Both the release binaries and the complete Android + native C SPV source code are open source under the MIT License:
 - Releases & APKs: https://github.com/aetherischain/Aetheris-android
 - Full Source Code: https://github.com/aetherischain/AetherisWallet-android-source
+- **Automated Security Scanning:** Public static security analysis via GitHub CodeQL runs on both `aetheris-source` and `AetherisWallet-android-source` (no paid third-party commercial audit has been commissioned yet; all source code is public for independent review).
+- **PGP & SHA-256 Release Verification:** Official release checksums (`SHA256SUMS.txt`) are detached-signed (`SHA256SUMS.txt.asc`) with the Aetheris Release Signing Key ([Aetheris-Signing-Key.asc](./Aetheris-Signing-Key.asc), fingerprint `9E12 8336 2B18 335C A2A6 5D24 F897 B50E 8383 32DE`):
+  ```bash
+  gpg --import Aetheris-Signing-Key.asc
+  gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+  sha256sum -c SHA256SUMS.txt
+  ```
 
 ---
 

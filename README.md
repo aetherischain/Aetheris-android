@@ -19,8 +19,10 @@ AetherisWallet is a self-custody Aetheris (`AETH`) wallet. Your keys. Your coins
 
 - **Latest Release:** **v1.0.1 (BETA 7)**
   - Sideload / Test APK (Debug-signed): [`AetherisWallet_v1.0.1_BETA7.apk`](./AetherisWallet_v1.0.1_BETA7.apk) or [`AetherisWallet_Latest.apk`](./AetherisWallet_Latest.apk)
+  - SHA-256 (`BETA 7 APK`): `8b9d8846b406a42658c8aed73b63de2172ba84ec771f943df5c0ab35a3833257`
   - Google Play App Bundle (BETA 6 Unsigned Release): [`AetherisWallet_v1.0.1_BETA6_playstore.aab`](./AetherisWallet_v1.0.1_BETA6_playstore.aab)
   - Play / Production APK (BETA 6 Unsigned Release): [`AetherisWallet_v1.0.1_BETA6_release_unsigned.apk`](./AetherisWallet_v1.0.1_BETA6_release_unsigned.apk)
+- **PGP Release Verification:** Verify `SHA256SUMS.txt.asc` attached to each [Release](../../releases) using [`Aetheris-Signing-Key.asc`](./Aetheris-Signing-Key.asc) (Fingerprint: `9E12 8336 2B18 335C A2A6 5D24 F897 B50E 8383 32DE`).
 - All releases can also be found in the [Releases](../../releases) section.
 
 ---
